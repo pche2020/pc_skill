@@ -42,3 +42,33 @@ pc-hpc bundle-recovery "<项目目录>" --drill --json
 ```
 - **Windows 端原子显存租赁（`gpu_scheduler.py` V2.0）**：`lease-acquire --owner <agent> --priority P2 --vram-mb 6000` / `lease-renew` / `lease-release` / `lease-status`。
 - **Windows 三账户隔离部署**：管理员运行 `Setup-Phase1-Isolation-And-GPU.ps1 -Apply -Verify`（`admin` 金融管理 / `hpc-worker` 生产 / `hpc-lab` 实验隔离 + L1 离线 `.wsb`，支持 `-Rollback`）。
+
+## 5. `pc-hpc` v1.2 第二阶段产能与家庭影院命令（模块 2A / 2B / 2C）
+```bash
+# [2A] IndexTTS2 品牌专有名词发音归一化（严格保留 display_text 供字幕，仅 speech_text 供配音）
+pc-hpc tts-norm --text "<口播文案>" --json
+
+# [2A] 真人口播非破坏性预处理（30s 验片 + 16kHz ASR WAV + 1080p CFR 代理片 + EDL 剪辑单）
+pc-hpc roughcut-prep "<原片路径>" --json
+
+# [2A] 跨机渲染工程包预检（拦硬编码本机路径、查内嵌字体与 S0-S3 隐私定级）
+pc-hpc render-audit "<视频工程目录>" --json
+
+# [2A] 中 -> 英一源多语种裂变包（16:9 / 9:16 / 1:1 规格 + ±8% 词数预算 + 人工审核发布清单）
+pc-hpc repurpose-en "<中文定稿.md>" --json
+
+# [2B] 查询 Windows 2TB 只读素材四维索引（默认排除外部参考与 S2 客户目录）
+pc-hpc media-search "<台词或项目关键词>" --json
+
+# [2B] AI 工具实测基准库与旧爆款新版预警（卡片 15）
+pc-hpc bench-list --json
+pc-hpc bench-add --tool-id "<id>" --name "<名称>" --version "<实测版本>" --video "<关联视频>" --json
+
+# [2C] Jellyfin 4K NVENC 家庭影院双线健康探测（LAN + Tailscale，方案 B 零公网）
+pc-hpc jellyfin-status --json
+```
+- **Windows 端第二阶段执行器与常驻服务**：
+  - `hpc_render_worker.py`（`render` / `preview8` / `course-sdr`）：接入 `gpu_scheduler.py` 原子租赁，8 帧对齐接触表 + `NVENC` Rec.709 流式压片 + Jellyfin `1080p 4Mbps SDR` 课程伴生版；
+  - `ai_radar.py`（每日 `06:45` 定时任务 `HPC-Phase2-Daily-AI-Radar`）：纯只读官方 RSS / GitHub Releases（严禁社媒 Cookie 与金融静态代理口），联动 `benchmarks.json` 预警旧爆款工具大版本更新；
+  - `media_indexer.py`（开机常驻 `HPC-Phase2-MediaSearchWeb`，`:8765` 仅限局域网 + Tailscale）：只读 FTS5 台词/元数据检索，物理隔离 `S2` 客户目录；
+  - `Jellyfin Server`（开机常驻 `HPC-Phase2-JellyfinServer`，`:8096` 仅限局域网 + Tailscale，数据/缓存/转码全落盘独立数据盘，关闭 UPnP 与客户端删片权限）。
